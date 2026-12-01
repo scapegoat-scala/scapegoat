@@ -15,6 +15,7 @@ jobs:
           cache: sbt
           distribution: temurin
           java-version: 17
+          problem-matcher: true
       - run: |
           sudo apt-get update && sudo apt-get -y install gnupg2
           mkdir ~/.gnupg && chmod 700 ~/.gnupg
