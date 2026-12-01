@@ -23,6 +23,7 @@ jobs:
           cache: sbt
           distribution: temurin
           java-version: ${{matrix.java}}
+          problem-matcher: true
       - uses: sbt/setup-sbt@v1
       - uses: actions/cache@v6
         with:
@@ -45,6 +46,7 @@ jobs:
           cache: sbt
           distribution: temurin
           java-version: 17
+          problem-matcher: true
       - uses: sbt/setup-sbt@v1
       - uses: actions/cache@v6
         with:
