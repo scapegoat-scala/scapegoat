@@ -19,13 +19,13 @@ developers := List(
   )
 )
 
-scalaVersion       := "3.8.4"
-crossScalaVersions := Seq("2.12.20", "2.12.21", "2.13.17", "2.13.18", "3.3.8", "3.8.4")
+scalaVersion := "3.10.1"
+crossScalaVersions := Seq("2.12.20", "2.12.21", "2.13.17", "2.13.18", "3.9.0", "3.10.1")
 autoScalaLibrary   := false
 crossVersion       := CrossVersion.full
 versionScheme      := Some("early-semver")
 semanticdbEnabled  := (scalaBinaryVersion.value == "3")
-scalafixConfig     := Some(file(if (scalaBinaryVersion.value == "3") ".scalafix.conf" else ".scalafix-2.conf"))
+scalafixConfig := Some(file(if (scalaBinaryVersion.value == "3") ".scalafix.conf" else ".scalafix-2.conf"))
 
 val scala2Options = Seq(
   "-Xlint",
@@ -89,7 +89,7 @@ def check(code: String) = {
 """
 
 libraryDependencies ++= Seq(
-  ("org.scala-lang.modules" %% "scala-xml" % "2.4.0").excludeAll(
+  ("org.scala-lang.modules" %% "scala-xml" % "2.5.0").excludeAll(
     ExclusionRule(organization = "org.scala-lang")
   ),
   ("org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0").excludeAll(
@@ -97,9 +97,9 @@ libraryDependencies ++= Seq(
   ),
   "org.scalatest" %% "scalatest"    % "3.2.20"  % "test",
   "org.mockito"    % "mockito-all"  % "1.10.19" % "test",
-  "joda-time"      % "joda-time"    % "2.14.2"  % "test",
+  "joda-time"      % "joda-time"    % "2.15.1"  % "test",
   "org.joda"       % "joda-convert" % "3.0.1"   % "test",
-  "org.slf4j"      % "slf4j-api"    % "2.0.18"  % "test"
+  "org.slf4j"      % "slf4j-api"    % "2.0.20"  % "test"
 )
 
 libraryDependencies ++= (if (scalaBinaryVersion.value == "3") {
@@ -113,7 +113,7 @@ libraryDependencies ++= (if (scalaBinaryVersion.value == "3") {
                              "org.scala-lang" % "scala-compiler" % scalaVersion.value % "provided",
                              "org.scala-lang" % "scala-compiler" % scalaVersion.value % "test",
                              compilerPlugin(
-                               ("org.scalameta" % "semanticdb-scalac" % "4.17.0").cross(CrossVersion.full)
+                               ("org.scalameta" % "semanticdb-scalac" % "4.17.4").cross(CrossVersion.full)
                              )
                            )
                          })
@@ -138,7 +138,7 @@ assembly / assemblyShadeRules := Seq(
   // scala-collection-compat has classes outside of the previous shade path, move them as well.
   ShadeRule.rename("scala.util.control.compat.**" -> "scapegoat.util.@1").inAll
 )
-Compile / packageBin   := (assembly).value
+Compile / packageBin   := Def.uncached(assembly.value)
 exportJars             := false
 makePom                := makePom.dependsOn(assembly).value
 assembly / test        := sbt.protocol.testing.TestResult.Passed // do not run tests during assembly
@@ -146,10 +146,8 @@ Test / publishArtifact := false
 
 // Suppress sbt 2.0 lintUnused warnings for keys set by plugins but not consumed by other settings
 Global / excludeLintKeys ++= Set(
-  git.gitUncommittedChanges,
   scmInfo,
-  publishArtifact,
-  git.gitDescribedVersion
+  publishArtifact
 )
 
 // Scalafix
