@@ -1,11 +1,11 @@
 name         := "scalac-scapegoat-plugin"
 organization := "com.sksamuel.scapegoat"
 description  := "Scala compiler plugin for static code analysis"
-homepage     := Some(url("https://github.com/sksamuel/scapegoat"))
-licenses += ("Apache-2.0", url("http://www.apache.org/licenses/LICENSE-2.0.html"))
+homepage     := Some(uri("https://github.com/sksamuel/scapegoat"))
+licenses += ("Apache-2.0", uri("https://www.apache.org/licenses/LICENSE-2.0.html"))
 scmInfo := Some(
   ScmInfo(
-    url("https://github.com/sksamuel/scapegoat"),
+    uri("https://github.com/sksamuel/scapegoat"),
     "scm:git@github.com:sksamuel/scapegoat.git",
     Some("scm:git@github.com:sksamuel/scapegoat.git")
   )
@@ -15,7 +15,7 @@ developers := List(
     "sksamuel",
     "sksamuel",
     "@sksamuel",
-    url("https://github.com/sksamuel")
+    uri("https://github.com/sksamuel")
   )
 )
 
@@ -89,9 +89,11 @@ def check(code: String) = {
 """
 
 libraryDependencies ++= Seq(
-  "org.scala-lang.modules" %% "scala-xml" % "2.5.0" excludeAll ExclusionRule(organization = "org.scala-lang"),
-  "org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0" excludeAll ExclusionRule(organization =
-    "org.scala-lang"
+  ("org.scala-lang.modules" %% "scala-xml" % "2.5.0").excludeAll(
+    ExclusionRule(organization = "org.scala-lang")
+  ),
+  ("org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0").excludeAll(
+    ExclusionRule(organization = "org.scala-lang")
   ),
   "org.scalatest" %% "scalatest"    % "3.2.20"  % "test",
   "org.mockito"    % "mockito-all"  % "1.10.19" % "test",
@@ -111,7 +113,7 @@ libraryDependencies ++= (if (scalaBinaryVersion.value == "3") {
                              "org.scala-lang" % "scala-compiler" % scalaVersion.value % "provided",
                              "org.scala-lang" % "scala-compiler" % scalaVersion.value % "test",
                              compilerPlugin(
-                               "org.scalameta" % "semanticdb-scalac" % "4.17.4" cross CrossVersion.full
+                               ("org.scalameta" % "semanticdb-scalac" % "4.17.4").cross(CrossVersion.full)
                              )
                            )
                          })
